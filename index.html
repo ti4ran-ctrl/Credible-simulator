@@ -286,14 +286,6 @@
         }
         .chart .is-balloon i { background: linear-gradient(165deg, #5b6f8d, #1e293b 55%, #0f172a); }
         .slider { background-color: #46556d; }
-
-        /* Closes the phone keyboard */
-        .done-btn {
-            position: absolute; z-index: 50; width: 52px; height: 52px; border: 0; border-radius: 50%;
-            display: grid; place-items: center; color: #0f172a; cursor: pointer; touch-action: manipulation;
-            background: linear-gradient(150deg, #f8dcb0, #cf9b51);
-            box-shadow: inset 0 1px 1px rgba(255,255,255,.75), 0 6px 16px rgba(0,0,0,.55);
-        }
         .card.cursor-pointer { transition: transform .25s ease; }
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
@@ -491,10 +483,6 @@
         <div class="mt-2 text-slate-400"><strong>כל הזכויות שמורות לקרדיבל פלוס בע״מ</strong></div>
     </div>
 </div>
-
-<button type="button" id="doneBtn" class="done-btn hidden-row" aria-label="סיום וסגירת המקלדת">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-</button>
 
 <script>
     let currentRoute = 'מדד';
@@ -714,34 +702,6 @@
             body.appendChild(tr);
         });
     }
-
-    // The check button: sits above the keyboard and closes it.
-    const doneBtn = document.getElementById('doneBtn');
-    const viewport = window.visualViewport;
-    const isField = el => el && el.matches('.app-shell input:not([type="checkbox"])');
-
-    function placeDoneBtn() {
-        const field = document.activeElement;
-        const show = isField(field) && matchMedia('(pointer: coarse)').matches;
-        doneBtn.classList.toggle('hidden-row', !show);
-        if (!show) return;
-        const size = 52, box = field.closest('.card').getBoundingClientRect();
-        const keyboardKnown = viewport && window.innerHeight - viewport.height > 120;
-        // Inside an embedded page the browser hides the keyboard's height, so stay by the field instead.
-        const top = keyboardKnown
-            ? viewport.offsetTop + viewport.height - size - 12
-            : box.bottom - 12;
-        const left = keyboardKnown ? viewport.offsetLeft + 16 : box.left + (box.width - size) / 2;
-        doneBtn.style.top = `${top + window.scrollY}px`;
-        doneBtn.style.left = `${left + window.scrollX}px`;
-    }
-
-    doneBtn.addEventListener('click', () => { document.activeElement.blur(); placeDoneBtn(); });
-    document.addEventListener('focusin', placeDoneBtn);
-    document.addEventListener('focusout', () => setTimeout(placeDoneBtn, 0));
-    document.addEventListener('keydown', e => { if (e.key === 'Enter' && isField(e.target)) e.target.blur(); });
-    window.addEventListener('scroll', placeDoneBtn, { passive: true });
-    if (viewport) ['resize', 'scroll'].forEach(type => viewport.addEventListener(type, placeDoneBtn));
 
     window.onload = calculate;
 </script>
