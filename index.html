@@ -1,285 +1,497 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0f172a">
-<title>מחשבון הלוואה | קרדיבל פלוס</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  color-scheme:dark;
-  --bg:#0f172a; --card:#1e293b; --edge:#334155; --ink:#fff; --muted:#a9b6c9;
-  --gold:#c48c3d; --gold-deep:#a6732e; --gold-light:#F6D19C; --error:#ffb4a8;
-  --metal:linear-gradient(160deg,#f6d19c 0%,#dcae69 22%,#c48c3d 58%,#a6732e 100%);
-  --face:linear-gradient(165deg,#2b3a52 0%,#1e293b 45%,#182235 100%);
-  --raise:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.35),0 2px 3px rgba(0,0,0,.45),0 18px 32px -8px rgba(0,0,0,.65);
-  --key:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.35),0 3px 6px rgba(0,0,0,.45);
-  --metal-key:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(94,60,16,.55),0 4px 8px rgba(0,0,0,.5);
-  --well:inset 0 4px 9px rgba(0,0,0,.65),inset 0 -1px 0 rgba(255,255,255,.1);
-  --side:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));
-}
-*,*::before,*::after{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{margin:0;background:radial-gradient(120% 620px at 50% -80px,#31435f 0%,#1a263c 45%,var(--bg) 100%) no-repeat var(--bg);color:var(--ink);font:16px/1.5 'Heebo','Assistant',system-ui,sans-serif;font-variant-numeric:tabular-nums}
-h2{margin:0 0 14px;font-size:19px;font-weight:700;line-height:1.3}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
-[hidden]{display:none!important}
-bdi{unicode-bidi:isolate;white-space:nowrap}
-.wrap{max-width:1080px;margin:auto;padding-inline:var(--side)}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f172a">
+    <title>מחשבון הלוואה | קרדיבל פלוס</title>
+    
+    <!-- Fonts & Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --safe-top: env(safe-area-inset-top);
+            --safe-bottom: env(safe-area-inset-bottom);
+        }
 
-/* Header and the pinned gold plate */
-header{padding:calc(24px + env(safe-area-inset-top)) 0 18px}
-header svg{display:block;width:190px;height:auto;margin:auto}
-.result{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:5}
-.plate{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding:14px 18px 15px;border-radius:20px;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.28) 47%,transparent 56%),var(--metal);color:var(--bg);text-shadow:0 1px 0 rgba(255,255,255,.35);
-  box-shadow:inset 0 2px 1px rgba(255,255,255,.65),inset 0 -4px 0 rgba(94,60,16,.6),0 3px 5px rgba(0,0,0,.5),0 20px 34px -6px rgba(0,0,0,.75)}
-.plate span{display:block;font-size:15px;font-weight:500}
-.plate strong{display:block;font:400 56px/.95 'Bebas Neue','Heebo',sans-serif;white-space:nowrap}
-.plate strong small{font:400 .5em 'Heebo',sans-serif;margin-inline-start:.15em}
-.last strong{font-size:30px;line-height:1.1}
-.last em{display:block;font-style:normal;font-size:13px;font-weight:500}
+        *, *::before, *::after { 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent;
+        }
 
-main{display:grid;gap:20px;padding-block:22px 8px}
-section{background:var(--face);border-radius:22px;padding:20px 16px;box-shadow:var(--raise)}
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: #0f172a;
+            color: white;
+            margin: 0;
+            padding: 0;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
 
-/* Fields */
-.fields{display:grid;gap:20px;align-content:start}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label,.legend{display:block;font-size:15px;color:var(--muted);margin-bottom:7px}
-.box{display:flex;align-items:center;gap:4px;height:58px;padding:5px;border:1px solid #64748b;border-radius:15px;background:var(--bg);box-shadow:var(--well)}
-.box:focus-within{border-color:var(--gold-light);box-shadow:var(--well),0 0 0 2px var(--gold)}
-.box input{flex:1;width:100%;height:100%;border:0;background:none;outline:0;text-align:center;font-size:22px;font-weight:700;direction:ltr;padding:0 4px}
-.box i{font-style:normal;color:var(--gold-light);padding-left:9px}
-.box.money input{font-size:19px;padding-inline-start:8px}
-.box button{flex:none;width:52px;height:46px;border:0;border-radius:11px;background:linear-gradient(#3d4f6b,#2a394f);box-shadow:var(--key);color:var(--gold-light);font-size:25px;line-height:1;cursor:pointer;touch-action:manipulation}
-.box button:active,.chips button:active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
-.bad .box{border-color:var(--error)}
-.err{margin:8px 0 0;font-size:14px;color:var(--error)}
-fieldset{border:0;margin:0;padding:0}
-legend{padding:0}
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;border:1px solid #64748b;border-radius:15px;background:var(--bg);box-shadow:var(--well)}
-.seg label{margin:0;min-height:46px;display:grid;place-content:center;text-align:center;font-weight:500;color:#dbe3ee;border-radius:11px;cursor:pointer}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg input:checked+label{background:var(--metal);box-shadow:var(--metal-key);color:var(--bg);font-weight:700}
-.seg input:focus-visible+label{outline:2px solid #fff;outline-offset:2px}
-.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
-.chips button{height:44px;border:0;border-radius:12px;background:linear-gradient(#3d4f6b,#2a394f);box-shadow:var(--key);cursor:pointer;font-size:16px}
-.chips button[aria-pressed=true]{background:var(--metal);box-shadow:var(--metal-key);color:var(--bg);font-weight:700}
-.switch{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin:0;color:var(--ink);font-size:16px;cursor:pointer}
-.switch input{appearance:none;-webkit-appearance:none;flex:none;width:60px;height:36px;margin:0;border:1px solid #64748b;border-radius:18px;background:var(--bg);box-shadow:var(--well);position:relative;cursor:pointer}
-.switch input::before{content:"";position:absolute;top:3px;inset-inline-start:3px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#b8c3d3 60%,#7d8ba0);box-shadow:0 3px 5px rgba(0,0,0,.6);transition:inset-inline-start .15s}
-.switch input:checked{background:var(--gold-deep)}
-.switch input:checked::before{inset-inline-start:27px;background:radial-gradient(circle at 35% 28%,#fff3df,#f6d19c 45%,#c48c3d)}
-#inflationBox{margin-top:8px}
+        .app-shell {
+            width: 100%;
+            max-width: 500px;
+            min-height: 100dvh;
+            padding: calc(16px + var(--safe-top)) 16px calc(24px + var(--safe-bottom)) 16px;
+            display: flex;
+            flex-direction: column;
+        }
 
-/* Results */
-.results{display:grid;gap:20px;align-content:start}
-.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.total b{font:400 40px/1 'Bebas Neue','Heebo',sans-serif;white-space:nowrap;color:var(--gold-light)}
-.bar{height:34px;margin:14px 0 8px;padding:5px;border-radius:17px;background:var(--bg);box-shadow:var(--well)}
-.bar div{display:flex;gap:2px;height:100%;border-radius:12px;overflow:hidden;box-shadow:0 3px 5px rgba(0,0,0,.6)}
-.bar i{display:block;min-width:3px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.08) 38%,rgba(0,0,0,.05) 55%,rgba(0,0,0,.45)),var(--c)}
-.parts{margin:0;padding:0;list-style:none}
-.parts li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(0,0,0,.4);box-shadow:0 1px 0 rgba(255,255,255,.07)}
-.parts li::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.75),transparent 45%),var(--c);box-shadow:0 2px 3px rgba(0,0,0,.55)}
-.parts b{margin-inline-start:auto}
-.extra{margin:14px 0 0;display:flex;justify-content:space-between;gap:12px;font-weight:700}
-.compare p{margin:0}
-.compare strong{display:block;margin:10px 0;padding:10px 16px;border-radius:15px;background:var(--bg);box-shadow:var(--well);font-size:32px;font-weight:700;line-height:1.3;color:var(--gold-light)}
-.compare small{font-size:14px;color:var(--muted)}
-#chart{display:block;width:100%;height:230px;touch-action:pan-y;cursor:pointer}
-#chart text{font:13px 'Heebo',sans-serif;fill:var(--muted)}
-.hint{font-size:14px;color:var(--muted)}
-.readout{margin:-8px 0 4px;font-size:16px;color:var(--gold-light)}
+        /* UI Components */
+        .card {
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid #334155;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
 
-/* Schedule */
-.schedule{grid-column:1/-1}
-#years{display:grid;gap:10px}
-details{border-radius:15px;background:linear-gradient(#2c3b53,#233046);box-shadow:var(--key);padding-inline:12px}
-summary{display:grid;grid-template-columns:4em 1fr 1fr 16px;gap:8px;align-items:center;min-height:62px;cursor:pointer;list-style:none;border-radius:15px}
-summary::-webkit-details-marker{display:none}
-summary span{font-size:16px;font-weight:500}
-summary span small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
-summary::after{content:"";width:9px;height:9px;border:solid var(--gold-light);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
-details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
-details>div{margin:0 -6px;padding:2px 8px 6px;border-radius:12px;background:var(--bg);box-shadow:var(--well)}
-details[open]{padding-bottom:6px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{font-weight:400;font-size:13px;color:var(--muted);padding:9px 2px;text-align:start;border-bottom:1px solid var(--edge)}
-td{padding:9px 2px;border-bottom:1px solid #1e293b}
-tr:last-child td{border-bottom:0}
-td:nth-child(2){font-weight:700}
-tr.balloon td{color:var(--gold-light);font-weight:700}
-.empty{margin:0;color:var(--muted)}
-footer{padding:20px 0 calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:var(--muted)}
-footer p{margin:0 0 4px}
-.sample{margin:0;padding:18px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+        .input-label {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            font-weight: 400;
+        }
 
-@media(min-width:820px){
-  header svg{width:240px}
-  .plate{padding:18px 28px 20px}.plate strong{font-size:68px}.last strong{font-size:40px}
-  main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-top:28px}
-  section{padding:26px}
-  .schedule table{font-size:16px}
-}
-@media(max-width:350px){.box.money input{font-size:16px;padding:0 4px}.plate{padding-inline:13px}.plate strong{font-size:44px}.last strong{font-size:25px}td,th{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+        .value-display {
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: transparent !important;
+            border: none;
+            color: #ffffff !important;
+            text-align: center;
+            width: 100%;
+            outline: none;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .highlight-card {
+            background: linear-gradient(135deg, #c48c3d 0%, #a6732e 100%);
+            color: white;
+            padding: 24px;
+        }
+
+        /* Custom Tabs */
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 12px;
+        }
+        .tab-active {
+            background-color: white;
+            color: #c48c3d;
+            font-weight: 700;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .tab-inactive { color: #94a3b8; }
+
+        /* Custom Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #334155;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px; width: 16px;
+            left: 4px; bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: #c48c3d; }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .logo-container {
+            width: 180px;
+            margin: 0 auto 24px auto;
+        }
+
+        .hidden-row { display: none !important; }
+
+        .schedule-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border-radius: 12px;
+        }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th { position: sticky; top: 0; background: #f8fafc; padding: 12px 8px; border-bottom: 2px solid #e2e8f0; z-index: 10; color: #475569; font-size: 0.8rem; }
+        td { padding: 10px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; font-size: 0.85rem; }
+
+        .comparison-box {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px dashed #c48c3d;
+            border-radius: 16px;
+            padding: 15px;
+            margin-top: 12px;
+        }
+
+        .legal-footer {
+            margin-top: auto;
+            padding: 24px 0;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.75rem;
+            line-height: 1.8;
+        }
+
+        .balloon-row td {
+            background: #fef9f0;
+            font-weight: 700;
+            color: #92400e;
+        }
+
+        /* Depth: soft light from above, raised panels, sunken fields.
+           The body prefix keeps these ahead of the Tailwind utilities. */
+        body {
+            background: radial-gradient(130% 700px at 50% -120px, #2b3b56 0%, #17223a 48%, #0f172a 100%) no-repeat #0f172a;
+        }
+        body .card, body .comparison-box {
+            background: linear-gradient(170deg, #293850 0%, #1e293b 50%, #1a2436 100%);
+            border: 1px solid #3a4a62;
+            border-radius: 20px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 4px rgba(0,0,0,.3), 0 12px 24px -8px rgba(0,0,0,.55);
+        }
+        body .input-label { color: #a9b6c9; font-size: .95rem; }
+        body .value-display { font-size: 1.55rem; }
+        .card:focus-within { border-color: #d4a55f; }
+        body .highlight-card {
+            background:
+                linear-gradient(115deg, transparent 35%, rgba(255,255,255,.22) 47%, transparent 58%),
+                linear-gradient(160deg, #f6d19c 0%, #d9a963 25%, #c48c3d 62%, #a6732e 100%);
+            border: 0;
+            color: #0f172a;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,.7), inset 0 -3px 0 rgba(94,60,16,.45), 0 3px 6px rgba(0,0,0,.35), 0 18px 32px -8px rgba(0,0,0,.7);
+        }
+        body .well {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            box-shadow: inset 0 3px 7px rgba(0,0,0,.5);
+        }
+        .slider { box-shadow: inset 0 2px 4px rgba(0,0,0,.45); }
+        .slider:before { box-shadow: 0 2px 4px rgba(0,0,0,.45); }
+        input:focus-visible + .slider { outline: 2px solid #f6d19c; outline-offset: 2px; }
+        body .panel { box-shadow: inset 0 -3px 0 #dbe1ea, 0 20px 36px -8px rgba(0,0,0,.7); }
+        body .tabs { box-shadow: inset 0 2px 5px rgba(15,23,42,.14); }
+        body .tab-active { color: #8f6121; box-shadow: 0 1px 2px rgba(15,23,42,.15), 0 5px 10px -2px rgba(15,23,42,.2); }
+        body .tab-inactive { color: #5b6a80; }
+        body .tile {
+            background: linear-gradient(#fff, #f3f6fa);
+            border-color: #e2e8f0;
+            box-shadow: 0 1px 2px rgba(15,23,42,.08), 0 7px 14px -5px rgba(15,23,42,.2);
+        }
+        body .cost {
+            background: linear-gradient(170deg, #293850, #0f172a 75%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 20px -6px rgba(15,23,42,.6);
+        }
+        body .small-label { font-size: .85rem; color: #5b6a80; font-weight: 600; }
+        body .cost .small-label { color: #a9b6c9; }
+
+        /* Balance columns */
+        .chart { display: flex; align-items: flex-end; gap: 6px; height: 170px; border-bottom: 2px solid #e2e8f0; }
+        .chart div { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-size: .85rem; font-weight: 600; }
+        .chart i {
+            width: 100%; max-width: 34px; margin-top: 4px; border-radius: 7px 7px 0 0;
+            background: linear-gradient(90deg, #a6732e, #dcae69 32%, #c48c3d 62%, #94651f);
+            box-shadow: inset 0 2px 1px rgba(255,255,255,.55), 0 6px 10px -3px rgba(15,23,42,.4);
+        }
+        .chart .is-balloon i { background: linear-gradient(90deg, #0f172a, #475973 32%, #293850 62%, #0f172a); }
+        .chart-axis { display: flex; gap: 6px; padding-top: 6px; font-size: .85rem; color: #5b6a80; text-align: center; }
+        .chart-axis span { flex: 1; min-width: 0; white-space: nowrap; }
+    </style>
 </head>
 <body>
 
-<header><div class="wrap">
-<svg role="img" aria-label="קרדיבל פלוס, ייעוץ וליווי אשראי" id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 301.68 65.71">
-<defs>
-<style>.svgcls-1{fill:url(#linear-gradient-2);}.svgcls-2{fill:#fff;}.svgcls-3{fill:url(#linear-gradient-6);}.svgcls-4{fill:url(#linear-gradient-5);}.svgcls-5{fill:url(#linear-gradient-7);}.svgcls-6{fill:url(#linear-gradient-3);}.svgcls-7{fill:url(#linear-gradient);}.svgcls-8{fill:url(#linear-gradient-4);}</style>
-<linearGradient id="linear-gradient" x1="209.98" y1="58.62" x2="301.68" y2="58.62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f6d19c"/><stop offset=".36" stop-color="#d4a55f"/><stop offset=".69" stop-color="#c89644"/><stop offset="1" stop-color="#9c7229"/></linearGradient>
-<linearGradient id="linear-gradient-2" x1="0" y1="58.62" x2="91.7" y2="58.62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9c7229"/><stop offset=".31" stop-color="#c89644"/><stop offset=".64" stop-color="#d4a55f"/><stop offset="1" stop-color="#f6d19c"/></linearGradient>
-<linearGradient id="linear-gradient-3" x1="205.46" y1="34.15" x2="234.12" y2="5.49" xlink:href="#linear-gradient-2"/><linearGradient id="linear-gradient-4" x1="231.49" y1="36.91" x2="256.16" y2="12.23" xlink:href="#linear-gradient-2"/><linearGradient id="linear-gradient-5" x1="253.6" y1="33.89" x2="282.52" y2="4.96" xlink:href="#linear-gradient-2"/><linearGradient id="linear-gradient-6" x1="278.37" y1="35.09" x2="304.84" y2="8.61" xlink:href="#linear-gradient-2"/><linearGradient id="linear-gradient-7" x1="2.17" y1="41.24" x2="41.51" y2="1.89" xlink:href="#linear-gradient-2"/>
-</defs>
-<g id="Layer_1-2" data-name="Layer 1">
-<g>
-<path class="svgcls-2" d="m100.87,59.41v-3.86c0-.37-.12-.49-.46-.49h-.14c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h.61c.68,0,1.11.35,1.11,1.03v4.35c0,.14-.08.21-.21.21h-.69c-.14,0-.21-.08-.21-.21Z"/>
-<path class="svgcls-2" d="m110.13,62.95l-3.49-5.02c-1.32.77-1.6,2.09-1.6,3.1,0,.91.17,1.38.31,1.84.05.14-.05.23-.18.23h-.68c-.15,0-.21-.09-.26-.23-.14-.43-.31-1.04-.31-1.9,0-1.46.48-3.03,2.1-3.92l-1.92-2.76c-.09-.12-.03-.25.11-.25h.86c.12,0,.18.05.26.15l3.26,4.68c1.4-.71,1.69-1.9,1.69-2.93,0-.74-.15-1.21-.29-1.69-.03-.12.04-.21.18-.21h.69c.14,0,.2.09.25.23.14.41.29,1,.29,1.78,0,1.41-.51,2.86-2.2,3.72l2.15,3.09c.09.12.03.25-.11.25h-.86c-.12,0-.18-.05-.26-.15Z"/>
-<path class="svgcls-2" d="m118.85,62.89v-5.7c0-1.44-.43-2.1-2.04-2.1h-3.49c-.14,0-.21-.08-.21-.21v-.61c0-.14.08-.21.21-.21h3.96c1.83,0,2.72,1.06,2.72,2.67v6.17c0,.14-.08.21-.21.21h-.72c-.14,0-.21-.08-.21-.21Z"/>
-<path class="svgcls-2" d="m122.48,59.06v-4.81c0-.14.08-.21.21-.21h.72c.14,0,.21.08.21.21v3.62h.68c1.49,0,2.06-.52,2.06-1.78v-1.84c0-.14.08-.21.21-.21h.69c.14,0,.21.08.21.21v1.97c0,1.6-.83,2.66-2.99,2.66h-.86c.03,2.47,1.12,3.23,3.29,3.23s3.27-.78,3.27-3.35v-4.5c0-.14.08-.21.21-.21h.72c.14,0,.21.08.21.21v4.81c0,2.84-1.52,4.16-4.42,4.16s-4.44-1.32-4.44-4.16Z"/>
-<path class="svgcls-2" d="m139.73,62.95l-3.49-5.02c-1.32.77-1.6,2.09-1.6,3.1,0,.91.17,1.38.31,1.84.05.14-.05.23-.18.23h-.68c-.15,0-.21-.09-.26-.23-.14-.43-.31-1.04-.31-1.9,0-1.46.48-3.03,2.1-3.92l-1.92-2.76c-.09-.12-.03-.25.11-.25h.86c.12,0,.18.05.26.15l3.26,4.68c1.4-.71,1.69-1.9,1.69-2.93,0-.74-.15-1.21-.29-1.69-.03-.12.04-.21.18-.21h.69c.14,0,.2.09.25.23.14.41.29,1,.29,1.78,0,1.41-.51,2.86-2.2,3.72l2.15,3.09c.09.12.03.25-.11.25h-.86c-.12,0-.18-.05-.26-.15Z"/>
-<path class="svgcls-2" d="m146.36,59.41v-3.86c0-.37-.12-.49-.46-.49h-.14c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h.61c.68,0,1.11.35,1.11,1.03v4.35c0,.14-.08.21-.21.21h-.69c-.14,0-.21-.08-.21-.21Z"/>
-<path class="svgcls-2" d="m150.2,62.89v-7.33c0-.37-.12-.49-.46-.49h-.58c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h1.11c.68,0,1.09.35,1.09,1.03v7.82c0,.14-.08.21-.21.21h-.72c-.14,0-.21-.08-.21-.21Z"/>
-<path class="svgcls-2" d="m154.09,62.89v-7.33c0-.37-.12-.49-.46-.49h-.58c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h1.11c.68,0,1.09.35,1.09,1.03v7.82c0,.14-.08.21-.21.21h-.72c-.14,0-.21-.08-.21-.21Z"/>
-<path class="svgcls-2" d="m157.53,59.41v-3.86c0-.37-.12-.49-.46-.49h-.14c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h.61c.68,0,1.11.35,1.11,1.03v4.35c0,.14-.08.21-.21.21h-.69c-.14,0-.21-.08-.21-.21Z"/>
-<path class="svgcls-2" d="m161.05,62.89v-.61c0-.14.08-.21.21-.21h.17c3.41,0,4.82-2.83,4.82-6.14v-.52c0-.2-.08-.31-.28-.31h-5.1c-.34,0-.52-.21-.52-.55v-1.97c0-.14.08-.21.21-.21h.71c.14,0,.21.08.21.21v1.47h5.25c.37,0,.64.28.64.66v1.55c0,3.64-1.98,6.85-5.81,6.85h-.32c-.14,0-.21-.08-.21-.21Z"/>
-<path class="svgcls-2" d="m170.2,62.89v-7.33c0-.37-.12-.49-.46-.49h-.58c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h1.11c.68,0,1.09.35,1.09,1.03v7.82c0,.14-.08.21-.21.21h-.72c-.14,0-.21-.08-.21-.21Z"/>
-<path class="svgcls-2" d="m176.45,65.5v-11.24c0-.14.08-.21.22-.21h.72c.14,0,.21.08.21.21v4.87h1.15c2.13,0,2.79-.86,2.79-2.32v-2.55c0-.14.08-.21.22-.21h.72c.14,0,.21.08.21.21v2.66c0,1.77-.91,3.26-3.62,3.26h-1.47v5.33c0,.14-.08.21-.21.21h-.72c-.14,0-.22-.08-.22-.21Z"/>
-<path class="svgcls-2" d="m185.28,62.89v-7.33c0-.37-.12-.49-.46-.49h-.58c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h1.11c.68,0,1.09.35,1.09,1.03v7.82c0,.14-.08.21-.21.21h-.72c-.14,0-.21-.08-.21-.21Z"/>
-<path class="svgcls-2" d="m187.92,62.89v-.61c0-.14.08-.21.21-.21h2.13l-1.69-7.8c-.03-.14.08-.21.21-.21h.74c.14,0,.18.08.21.21l1.67,7.79c2.03-.18,2.92-1.44,2.92-3.49v-4.3c0-.14.08-.21.21-.21h.72c.14,0,.21.08.21.21v4.75c0,2.4-1.52,4.1-4.15,4.1h-3.21c-.14,0-.21-.08-.21-.21Z"/>
-<path class="svgcls-2" d="m197.71,59.41v-3.86c0-.37-.12-.49-.46-.49h-.14c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h.61c.68,0,1.11.35,1.11,1.03v4.35c0,.14-.08.21-.21.21h-.69c-.14,0-.21-.08-.21-.21Z"/>
-<path class="svgcls-2" d="m201.1,59.41v-3.86c0-.37-.12-.49-.46-.49h-.14c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h.61c.68,0,1.11.35,1.11,1.03v4.35c0,.14-.08.21-.21.21h-.69c-.14,0-.21-.08-.21-.21Z"/>
-<rect class="svgcls-7" x="209.98" y="58.3" width="91.7" height=".64"/>
-<rect class="svgcls-1" y="58.3" width="91.7" height=".64"/>
-<path class="svgcls-2" d="m59.83.12c-6.52,0-9.2,4.63-9.2,10.78v21.81c0,6.15,2.68,10.78,9.2,10.78s9.2-4.63,9.2-10.78v-4.87h-2.68v5.06c0,4.57-1.77,7.98-6.46,7.98s-6.46-3.41-6.46-7.98V10.72c0-4.57,1.77-8.04,6.46-8.04s6.46,3.47,6.46,8.04v3.72h2.68v-3.53c0-6.15-2.68-10.78-9.2-10.78Z"/>
-<path class="svgcls-2" d="m91.63,31.38c0-4.63-1.77-7.74-6.15-8.71,4.2-.97,6.15-3.84,6.15-8.83v-3.72c0-6.03-2.62-9.63-9.14-9.63h-8.89v42.65h2.8v-19.07h4.45c4.87,0,7.98,1.58,7.98,7.25v6.7c0,2.32.18,3.84.91,5.12h2.92c-.91-1.4-1.03-3.35-1.03-5.12v-6.64Zm-15.23-9.87V3.05h6.03c4.63,0,6.4,2.74,6.4,7.31v4.02c0,5.73-2.92,7.13-7.92,7.13h-4.51Z"/>
-<polygon class="svgcls-2" points="97.11 43.13 113.93 43.13 113.93 40.58 99.91 40.58 99.91 22.79 111.55 22.79 111.55 20.23 99.91 20.23 99.91 3.05 113.93 3.05 113.93 .49 97.11 .49 97.11 43.13"/>
-<path class="svgcls-2" d="m127.88.49h-9.38v42.65h9.38c6.58,0,9.44-4.33,9.44-10.6V11.09c0-6.28-2.86-10.6-9.44-10.6Zm6.64,32.17c0,4.69-1.95,7.92-6.7,7.92h-6.52V3.05h6.52c4.69,0,6.7,3.23,6.7,7.92v21.69Z"/>
-<rect class="svgcls-2" x="141.95" y=".49" width="2.8" height="42.65"/>
-<path class="svgcls-2" d="m161.69,20.41c4.33-.91,5.61-3.78,5.61-8.41v-2.44c0-5.91-2.32-9.08-8.71-9.08h-8.96v42.65h9.14c6.52,0,9.32-3.72,9.32-9.87v-3.72c0-4.81-1.77-8.22-6.4-9.14Zm-9.26-17.36h6.09c4.57,0,5.97,2.32,5.97,6.76v2.74c0,5.42-2.32,6.76-7.31,6.76h-4.75V3.05Zm12.85,30.16c0,4.75-1.83,7.37-6.52,7.37h-6.34v-18.7h5.3c5.06,0,7.55,1.95,7.55,7.49v3.84Z"/>
-<polygon class="svgcls-2" points="175.46 .49 172.65 .49 172.65 43.13 188.86 43.13 188.86 40.58 175.46 40.58 175.46 .49"/>
-<polygon class="svgcls-2" points="209.88 3.05 209.88 .49 193.06 .49 193.06 43.13 209.88 43.13 209.88 40.58 195.87 40.58 195.87 22.79 207.5 22.79 207.5 20.23 195.87 20.23 195.87 3.05 209.88 3.05"/>
-<path class="svgcls-6" d="m224.32.49h-9.87v42.65h6.7v-16.02h3.17c6.7,0,9.99-3.72,9.99-10.54v-5.54c0-6.82-3.29-10.54-9.99-10.54Zm3.29,16.51c0,3.05-1.16,4.02-3.29,4.02h-3.17V6.58h3.17c2.13,0,3.29.97,3.29,4.02v6.4Z"/>
-<polygon class="svgcls-8" points="244.42 .49 237.72 .49 237.72 43.13 255.45 43.13 255.45 37.04 244.42 37.04 244.42 .49"/>
-<path class="svgcls-4" d="m271.71,33.39c0,3.05-1.34,4.14-3.47,4.14s-3.47-1.1-3.47-4.14V.49h-6.7v32.47c0,6.82,3.41,10.72,9.99,10.72s9.99-3.9,9.99-10.72V.49h-6.34v32.9Z"/>
-<path class="svgcls-3" d="m288.47,10.3c0-3.05,1.22-4.2,3.35-4.2s3.35,1.16,3.35,4.2v1.77h6.34v-1.34c0-6.82-3.35-10.72-9.87-10.72s-9.87,3.9-9.87,10.72c0,12.18,13.1,13.83,13.1,22.6,0,3.05-1.34,4.14-3.47,4.14s-3.47-1.1-3.47-4.14v-3.05h-6.34v2.62c0,6.82,3.41,10.72,9.99,10.72s9.99-3.9,9.99-10.72c0-12.18-13.1-13.83-13.1-22.6Z"/>
-<path class="svgcls-5" d="m32.51,38.57h-4c-.99,0-1.79-.8-1.79-1.79v-1.55c-.03-.21-.06-.42-.06-.63v-9.22h-9.22c-.14,0-.28,0-.42-.02h-1.62c-.99,0-1.79-.8-1.79-1.79v-4c0-.99.8-1.79,1.79-1.79h11.26v-9.21c0-.22.02-.42.06-.63v-1.38c0-.99.8-1.79,1.79-1.79h4c.99,0,1.79.8,1.79,1.79v11.22h9.1V6.47c0-3.57-2.9-6.47-6.47-6.47H6.74C3.17,0,.27,2.9,.27,6.47v30.2c0,3.57,2.9,6.47,6.47,6.47h30.2c3.57,0,6.47-2.9,6.47-6.47v-11.28h-9.1v11.4c0,.99-.8,1.79-1.79,1.79Z"/>
-</g>
-</g>
-</svg>
-</div></header>
+<div class="app-shell">
+    <!-- Logo SVG -->
+    <div class="logo-container">
+        <svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 301.68 65.71">
+            <defs>
+              <style>.svgcls-1{fill:url(#linear-gradient-2);}.svgcls-2{fill:#fff;}.svgcls-3{fill:url(#linear-gradient-6);}.svgcls-4{fill:url(#linear-gradient-5);}.svgcls-5{fill:url(#linear-gradient-7);}.svgcls-6{fill:url(#linear-gradient-3);}.svgcls-7{fill:url(#linear-gradient);}.svgcls-8{fill:url(#linear-gradient-4);}</style>
+              <linearGradient id="linear-gradient" x1="209.98" y1="58.62" x2="301.68" y2="58.62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f6d19c"/><stop offset=".36" stop-color="#d4a55f"/><stop offset=".69" stop-color="#c89644"/><stop offset="1" stop-color="#9c7229"/></linearGradient>
+              <linearGradient id="linear-gradient-2" x1="0" y1="58.62" x2="91.7" y2="58.62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9c7229"/><stop offset=".31" stop-color="#c89644"/><stop offset=".64" stop-color="#d4a55f"/><stop offset="1" stop-color="#f6d19c"/></linearGradient>
+              <linearGradient id="linear-gradient-3" x1="205.46" y1="34.15" x2="234.12" y2="5.49" xlink:href="#linear-gradient-2"/><linearGradient id="linear-gradient-4" x1="231.49" y1="36.91" x2="256.16" y2="12.23" xlink:href="#linear-gradient-2"/><linearGradient id="linear-gradient-5" x1="253.6" y1="33.89" x2="282.52" y2="4.96" xlink:href="#linear-gradient-2"/><linearGradient id="linear-gradient-6" x1="278.37" y1="35.09" x2="304.84" y2="8.61" xlink:href="#linear-gradient-2"/><linearGradient id="linear-gradient-7" x1="2.17" y1="41.24" x2="41.51" y2="1.89" xlink:href="#linear-gradient-2"/>
+            </defs>
+            <g id="Layer_1-2" data-name="Layer 1">
+              <g>
+                <path class="svgcls-2" d="m100.87,59.41v-3.86c0-.37-.12-.49-.46-.49h-.14c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h.61c.68,0,1.11.35,1.11,1.03v4.35c0,.14-.08.21-.21.21h-.69c-.14,0-.21-.08-.21-.21Z"/>
+                <path class="svgcls-2" d="m110.13,62.95l-3.49-5.02c-1.32.77-1.6,2.09-1.6,3.1,0,.91.17,1.38.31,1.84.05.14-.05.23-.18.23h-.68c-.15,0-.21-.09-.26-.23-.14-.43-.31-1.04-.31-1.9,0-1.46.48-3.03,2.1-3.92l-1.92-2.76c-.09-.12-.03-.25.11-.25h.86c.12,0,.18.05.26.15l3.26,4.68c1.4-.71,1.69-1.9,1.69-2.93,0-.74-.15-1.21-.29-1.69-.03-.12.04-.21.18-.21h.69c.14,0,.2.09.25.23.14.41.29,1,.29,1.78,0,1.41-.51,2.86-2.2,3.72l2.15,3.09c.09.12.03.25-.11.25h-.86c-.12,0-.18-.05-.26-.15Z"/>
+                <path class="svgcls-2" d="m118.85,62.89v-5.7c0-1.44-.43-2.1-2.04-2.1h-3.49c-.14,0-.21-.08-.21-.21v-.61c0-.14.08-.21.21-.21h3.96c1.83,0,2.72,1.06,2.72,2.67v6.17c0,.14-.08.21-.21.21h-.72c-.14,0-.21-.08-.21-.21Z"/>
+                <path class="svgcls-2" d="m122.48,59.06v-4.81c0-.14.08-.21.21-.21h.72c.14,0,.21.08.21.21v3.62h.68c1.49,0,2.06-.52,2.06-1.78v-1.84c0-.14.08-.21.21-.21h.69c.14,0,.21.08.21.21v1.97c0,1.6-.83,2.66-2.99,2.66h-.86c.03,2.47,1.12,3.23,3.29,3.23s3.27-.78,3.27-3.35v-4.5c0-.14.08-.21.21-.21h.72c.14,0,.21.08.21.21v4.81c0,2.84-1.52,4.16-4.42,4.16s-4.44-1.32-4.44-4.16Z"/>
+                <path class="svgcls-2" d="m139.73,62.95l-3.49-5.02c-1.32.77-1.6,2.09-1.6,3.1,0,.91.17,1.38.31,1.84.05.14-.05.23-.18.23h-.68c-.15,0-.21-.09-.26-.23-.14-.43-.31-1.04-.31-1.9,0-1.46.48-3.03,2.1-3.92l-1.92-2.76c-.09-.12-.03-.25.11-.25h.86c.12,0,.18.05.26.15l3.26,4.68c1.4-.71,1.69-1.9,1.69-2.93,0-.74-.15-1.21-.29-1.69-.03-.12.04-.21.18-.21h.69c.14,0,.2.09.25.23.14.41.29,1,.29,1.78,0,1.41-.51,2.86-2.2,3.72l2.15,3.09c.09.12.03.25-.11.25h-.86c-.12,0-.18-.05-.26-.15Z"/>
+                <path class="svgcls-2" d="m146.36,59.41v-3.86c0-.37-.12-.49-.46-.49h-.14c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h.61c.68,0,1.11.35,1.11,1.03v4.35c0,.14-.08.21-.21.21h-.69c-.14,0-.21-.08-.21-.21Z"/>
+                <path class="svgcls-2" d="m150.2,62.89v-7.33c0-.37-.12-.49-.46-.49h-.58c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h1.11c.68,0,1.09.35,1.09,1.03v7.82c0,.14-.08.21-.21.21h-.72c-.14,0-.21-.08-.21-.21Z"/>
+                <path class="svgcls-2" d="m154.09,62.89v-7.33c0-.37-.12-.49-.46-.49h-.58c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h1.11c.68,0,1.09.35,1.09,1.03v7.82c0,.14-.08.21-.21.21h-.72c-.14,0-.21-.08-.21-.21Z"/>
+                <path class="svgcls-2" d="m157.53,59.41v-3.86c0-.37-.12-.49-.46-.49h-.14c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h.61c.68,0,1.11.35,1.11,1.03v4.35c0,.14-.08.21-.21.21h-.69c-.14,0-.21-.08-.21-.21Z"/>
+                <path class="svgcls-2" d="m161.05,62.89v-.61c0-.14.08-.21.21-.21h.17c3.41,0,4.82-2.83,4.82-6.14v-.52c0-.2-.08-.31-.28-.31h-5.1c-.34,0-.52-.21-.52-.55v-1.97c0-.14.08-.21.21-.21h.71c.14,0,.21.08.21.21v1.47h5.25c.37,0,.64.28.64.66v1.55c0,3.64-1.98,6.85-5.81,6.85h-.32c-.14,0-.21-.08-.21-.21Z"/>
+                <path class="svgcls-2" d="m170.2,62.89v-7.33c0-.37-.12-.49-.46-.49h-.58c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h1.11c.68,0,1.09.35,1.09,1.03v7.82c0,.14-.08.21-.21.21h-.72c-.14,0-.21-.08-.21-.21Z"/>
+                <path class="svgcls-2" d="m176.45,65.5v-11.24c0-.14.08-.21.22-.21h.72c.14,0,.21.08.21.21v4.87h1.15c2.13,0,2.79-.86,2.79-2.32v-2.55c0-.14.08-.21.22-.21h.72c.14,0,.21.08.21.21v2.66c0,1.77-.91,3.26-3.62,3.26h-1.47v5.33c0,.14-.08.21-.21.21h-.72c-.14,0-.22-.08-.22-.21Z"/>
+                <path class="svgcls-2" d="m185.28,62.89v-7.33c0-.37-.12-.49-.46-.49h-.58c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h1.11c.68,0,1.09.35,1.09,1.03v7.82c0,.14-.08.21-.21.21h-.72c-.14,0-.21-.08-.21-.21Z"/>
+                <path class="svgcls-2" d="m187.92,62.89v-.61c0-.14.08-.21.21-.21h2.13l-1.69-7.8c-.03-.14.08-.21.21-.21h.74c.14,0,.18.08.21.21l1.67,7.79c2.03-.18,2.92-1.44,2.92-3.49v-4.3c0-.14.08-.21.21-.21h.72c.14,0,.21.08.21.21v4.75c0,2.4-1.52,4.1-4.15,4.1h-3.21c-.14,0-.21-.08-.21-.21Z"/>
+                <path class="svgcls-2" d="m197.71,59.41v-3.86c0-.37-.12-.49-.46-.49h-.14c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h.61c.68,0,1.11.35,1.11,1.03v4.35c0,.14-.08.21-.21.21h-.69c-.14,0-.21-.08-.21-.21Z"/>
+                <path class="svgcls-2" d="m201.1,59.41v-3.86c0-.37-.12-.49-.46-.49h-.14c-.14,0-.2-.08-.2-.21v-.6c0-.14.06-.21.2-.21h.61c.68,0,1.11.35,1.11,1.03v4.35c0,.14-.08.21-.21.21h-.69c-.14,0-.21-.08-.21-.21Z"/>
+                <rect class="svgcls-7" x="209.98" y="58.3" width="91.7" height=".64"/>
+                <rect class="svgcls-1" y="58.3" width="91.7" height=".64"/>
+                <path class="svgcls-2" d="m59.83.12c-6.52,0-9.2,4.63-9.2,10.78v21.81c0,6.15,2.68,10.78,9.2,10.78s9.2-4.63,9.2-10.78v-4.87h-2.68v5.06c0,4.57-1.77,7.98-6.46,7.98s-6.46-3.41-6.46-7.98V10.72c0-4.57,1.77-8.04,6.46-8.04s6.46,3.47,6.46,8.04v3.72h2.68v-3.53c0-6.15-2.68-10.78-9.2-10.78Z"/>
+                <path class="svgcls-2" d="m91.63,31.38c0-4.63-1.77-7.74-6.15-8.71,4.2-.97,6.15-3.84,6.15-8.83v-3.72c0-6.03-2.62-9.63-9.14-9.63h-8.89v42.65h2.8v-19.07h4.45c4.87,0,7.98,1.58,7.98,7.25v6.7c0,2.32.18,3.84.91,5.12h2.92c-.91-1.4-1.03-3.35-1.03-5.12v-6.64Zm-15.23-9.87V3.05h6.03c4.63,0,6.4,2.74,6.4,7.31v4.02c0,5.73-2.92,7.13-7.92,7.13h-4.51Z"/>
+                <polygon class="svgcls-2" points="97.11 43.13 113.93 43.13 113.93 40.58 99.91 40.58 99.91 22.79 111.55 22.79 111.55 20.23 99.91 20.23 99.91 3.05 113.93 3.05 113.93 .49 97.11 .49 97.11 43.13"/>
+                <path class="svgcls-2" d="m127.88.49h-9.38v42.65h9.38c6.58,0,9.44-4.33,9.44-10.6V11.09c0-6.28-2.86-10.6-9.44-10.6Zm6.64,32.17c0,4.69-1.95,7.92-6.7,7.92h-6.52V3.05h6.52c4.69,0,6.7,3.23,6.7,7.92v21.69Z"/>
+                <rect class="svgcls-2" x="141.95" y=".49" width="2.8" height="42.65"/>
+                <path class="svgcls-2" d="m161.69,20.41c4.33-.91,5.61-3.78,5.61-8.41v-2.44c0-5.91-2.32-9.08-8.71-9.08h-8.96v42.65h9.14c6.52,0,9.32-3.72,9.32-9.87v-3.72c0-4.81-1.77-8.22-6.4-9.14Zm-9.26-17.36h6.09c4.57,0,5.97,2.32,5.97,6.76v2.74c0,5.42-2.32,6.76-7.31,6.76h-4.75V3.05Zm12.85,30.16c0,4.75-1.83,7.37-6.52,7.37h-6.34v-18.7h5.3c5.06,0,7.55,1.95,7.55,7.49v3.84Z"/>
+                <polygon class="svgcls-2" points="175.46 .49 172.65 .49 172.65 43.13 188.86 43.13 188.86 40.58 175.46 40.58 175.46 .49"/>
+                <polygon class="svgcls-2" points="209.88 3.05 209.88 .49 193.06 .49 193.06 43.13 209.88 43.13 209.88 40.58 195.87 40.58 195.87 22.79 207.5 22.79 207.5 20.23 195.87 20.23 195.87 3.05 209.88 3.05"/>
+                <path class="svgcls-6" d="m224.32.49h-9.87v42.65h6.7v-16.02h3.17c6.7,0,9.99-3.72,9.99-10.54v-5.54c0-6.82-3.29-10.54-9.99-10.54Zm3.29,16.51c0,3.05-1.16,4.02-3.29,4.02h-3.17V6.58h3.17c2.13,0,3.29.97,3.29,4.02v6.4Z"/>
+                <polygon class="svgcls-8" points="244.42 .49 237.72 .49 237.72 43.13 255.45 43.13 255.45 37.04 244.42 37.04 244.42 .49"/>
+                <path class="svgcls-4" d="m271.71,33.39c0,3.05-1.34,4.14-3.47,4.14s-3.47-1.1-3.47-4.14V.49h-6.7v32.47c0,6.82,3.41,10.72,9.99,10.72s9.99-3.9,9.99-10.72V.49h-6.34v32.9Z"/>
+                <path class="svgcls-3" d="m288.47,10.3c0-3.05,1.22-4.2,3.35-4.2s3.35,1.16,3.35,4.2v1.77h6.34v-1.34c0-6.82-3.35-10.72-9.87-10.72s-9.87,3.9-9.87,10.72c0,12.18,13.1,13.83,13.1,22.6,0,3.05-1.34,4.14-3.47,4.14s-3.47-1.1-3.47-4.14v-3.05h-6.34v2.62c0,6.82,3.41,10.72,9.99,10.72s9.99-3.9,9.99-10.72c0-12.18-13.1-13.83-13.1-22.6Z"/>
+                <path class="svgcls-5" d="m32.51,38.57h-4c-.99,0-1.79-.8-1.79-1.79v-1.55c-.03-.21-.06-.42-.06-.63v-9.22h-9.22c-.14,0-.28,0-.42-.02h-1.62c-.99,0-1.79-.8-1.79-1.79v-4c0-.99.8-1.79,1.79-1.79h11.26v-9.21c0-.22.02-.42.06-.63v-1.38c0-.99.8-1.79,1.79-1.79h4c.99,0,1.79.8,1.79,1.79v11.22h9.1V6.47c0-3.57-2.9-6.47-6.47-6.47H6.74C3.17,0,.27,2.9,.27,6.47v30.2c0,3.57,2.9,6.47,6.47,6.47h30.2c3.57,0,6.47-2.9,6.47-6.47v-11.28h-9.1v11.4c0,.99-.8,1.79-1.79,1.79Z"/>
+              </g>
+            </g>
+          </svg>
+    </div>
 
-<div class="result"><div class="wrap"><div class="plate">
-  <div><span id="firstLabel">החזר חודשי ראשוני</span><strong><bdi id="monthlyPayment">0</bdi><small>₪</small></strong></div>
-  <div class="last" id="lastBox" hidden><span id="lastLabel">תשלום אחרון משוער</span><strong><bdi id="lastPayment">0</bdi><small>₪</small></strong><em id="lastNote"></em></div>
-</div></div></div>
-
-<div class="wrap">
-<!-- preview-note -->
-<main>
-  <section class="fields" aria-label="נתוני ההלוואה">
-    <div id="amounts">
-      <div class="pair">
-        <div>
-          <label for="loanAmount">סכום המימון</label>
-          <div class="box money"><input type="text" id="loanAmount" value="0" inputmode="numeric" autocomplete="off"><i>₪</i></div>
+    <!-- Inputs Grid -->
+    <div class="grid grid-cols-2 gap-3 mb-3">
+        <div class="card">
+            <span class="input-label">סכום המימון</span>
+            <input type="text" id="loanAmount" value="0" inputmode="numeric" class="value-display" oninput="formatNumberInput(this); calculate()">
         </div>
-        <div>
-          <label for="balloonAmount">סכום הבלון</label>
-          <div class="box money"><input type="text" id="balloonAmount" value="0" inputmode="numeric" autocomplete="off"><i>₪</i></div>
+        <div class="card">
+            <span class="input-label">סכום הבלון</span>
+            <input type="text" id="balloonAmount" value="0" inputmode="numeric" class="value-display" oninput="formatNumberInput(this); calculate()">
         </div>
-      </div>
-      <p class="err" id="amountErr" role="alert" hidden>סכום הבלון גדול מסכום המימון. יש להקטין אותו כדי לחשב.</p>
+        <div class="card">
+            <span class="input-label">תקופה (חודשים)</span>
+            <input type="number" id="period" value="60" inputmode="numeric" class="value-display" oninput="calculate()">
+        </div>
+        <div class="card cursor-pointer active:scale-95" onclick="toggleRoute()">
+            <span class="input-label">מסלול</span>
+            <div class="flex items-center justify-center gap-2 text-yellow-500">
+                <span class="font-bold text-lg" id="routeName">קבועה צמודה</span>
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+        </div>
     </div>
 
-    <div id="periodBox">
-      <label for="period">תקופה (חודשים)</label>
-      <div class="box"><button type="button" data-for="period" data-step="12" aria-label="הוספת שנה">+</button><input type="text" id="period" value="60" inputmode="numeric" autocomplete="off"><button type="button" data-for="period" data-step="-12" aria-label="הפחתת שנה">−</button></div>
-      <div class="chips" id="chips"></div>
-      <p class="err" id="periodErr" role="alert" hidden>יש להזין תקופה בין 1 ל-480 חודשים.</p>
+    <!-- Interest Row -->
+    <div id="standardInterestRow" class="card mb-3">
+        <span class="input-label">ריבית נקובה (%)</span>
+        <input type="number" id="interestRate" step="0.1" value="4.4" inputmode="decimal" class="value-display text-yellow-500" oninput="calculate()">
     </div>
 
-    <fieldset>
-      <legend class="legend">מסלול</legend>
-      <div class="seg">
-        <input type="radio" name="route" id="routeIndex" checked><label for="routeIndex">קבועה צמודה</label>
-        <input type="radio" name="route" id="routePrime"><label for="routePrime">פריים לא צמודה</label>
-      </div>
-    </fieldset>
-
-    <div id="indexFields">
-      <label for="interestRate">ריבית נקובה (%)</label>
-      <div class="box"><button type="button" data-for="interestRate" data-step="0.1" aria-label="העלאת הריבית">+</button><input type="text" id="interestRate" value="4.4" inputmode="decimal" autocomplete="off"><button type="button" data-for="interestRate" data-step="-0.1" aria-label="הורדת הריבית">−</button></div>
-      <label class="switch" for="inflationActive" style="margin-top:12px">חישוב אינפלציה צפויה<input type="checkbox" id="inflationActive" checked></label>
-      <div id="inflationBox">
-        <label for="inflationRate">אינפלציה שנתית (%)</label>
-        <div class="box"><button type="button" data-for="inflationRate" data-step="0.1" aria-label="העלאת האינפלציה">+</button><input type="text" id="inflationRate" value="2.0" inputmode="decimal" autocomplete="off"><button type="button" data-for="inflationRate" data-step="-0.1" aria-label="הורדת האינפלציה">−</button></div>
-      </div>
+    <div id="primeInterestRow" class="grid grid-cols-2 gap-3 mb-3 hidden-row">
+        <div class="card">
+            <span class="input-label">בסיס פריים (%)</span>
+            <input type="number" id="primeBase" step="0.1" value="4.75" inputmode="decimal" class="value-display text-yellow-500" oninput="calculate()">
+        </div>
+        <div class="card">
+            <span class="input-label">מרווח (%)</span>
+            <input type="number" id="primeMargin" step="0.1" value="1.1" inputmode="decimal" class="value-display text-yellow-500" oninput="calculate()">
+        </div>
     </div>
 
-    <div id="primeFields" class="fields" hidden>
-      <div>
-        <label for="primeBase">בסיס פריים (%)</label>
-        <div class="box"><button type="button" data-for="primeBase" data-step="0.25" aria-label="העלאת הפריים">+</button><input type="text" id="primeBase" value="4.75" inputmode="decimal" autocomplete="off"><button type="button" data-for="primeBase" data-step="-0.25" aria-label="הורדת הפריים">−</button></div>
-      </div>
-      <div>
-        <label for="primeMargin">מרווח (%)</label>
-        <div class="box"><button type="button" data-for="primeMargin" data-step="0.1" aria-label="העלאת המרווח">+</button><input type="text" id="primeMargin" value="1.1" inputmode="decimal" autocomplete="off"><button type="button" data-for="primeMargin" data-step="-0.1" aria-label="הורדת המרווח">−</button></div>
-      </div>
+    <!-- Inflation Toggle -->
+    <div id="inflationSection" class="card mb-3">
+        <div class="flex justify-between items-center mb-3">
+            <label class="switch">
+                <input type="checkbox" id="inflationActive" checked onchange="calculate()">
+                <span class="slider"></span>
+            </label>
+            <span class="font-medium text-sm">חישוב אינפלציה צפויה</span>
+        </div>
+        <div class="well flex items-center p-3">
+            <span class="text-yellow-500 font-bold ml-2">%</span>
+            <input type="number" id="inflationRate" value="2.0" step="0.1" inputmode="decimal" class="text-right flex-1 bg-transparent text-lg text-white" oninput="calculate()">
+            <span class="text-slate-400 text-xs mr-4">שיעור אינפלציה שנתית</span>
+        </div>
     </div>
-  </section>
 
-  <div class="results">
-    <section>
-      <div class="total"><h2>עלות כוללת</h2><b><bdi id="totalLoanCost">0</bdi> ₪</b></div>
-      <div class="bar" id="bar" aria-hidden="true"></div>
-      <ul class="parts">
-        <li style="--c:#8494ab">קרן<b><bdi id="principal">0</bdi> ₪</b></li>
-        <li style="--c:#c48c3d">ריבית<b><bdi id="totalInterest">0</bdi> ₪</b></li>
-        <li style="--c:#F6D19C" id="linkageRow">הצמדה<b><bdi id="totalLinkage">0</bdi> ₪</b></li>
-      </ul>
-      <p class="extra"><span>עלות מעבר לקרן</span><span><bdi id="extraCost">0</bdi> ₪</span></p>
-    </section>
+    <!-- Result Cards -->
+    <div class="grid grid-cols-1 gap-3 mb-3">
+        <div class="card highlight-card">
+            <div class="text-base font-semibold mb-1">החזר חודשי ראשוני</div>
+            <div class="text-5xl font-bold">
+                <span id="monthlyPayment">0</span>
+                <span class="text-2xl mr-1">₪</span>
+            </div>
+        </div>
+        <div id="lastPmtCard" class="card">
+            <div class="input-label">החזר חודשי אחרון (משוער)</div>
+            <div class="text-2xl font-bold text-yellow-500">
+                <span id="lastPayment">0</span>
+                <span class="text-lg mr-1">₪</span>
+            </div>
+            <div id="balloonNote" class="input-label hidden-row"></div>
+        </div>
+    </div>
 
-    <section class="compare" id="comparisonBox">
-      <p>ההצעה הזו שווה ערך למסלול פריים ב־</p>
-      <strong>פריים <bdi dir="ltr" id="primeEquivalent"></bdi></strong>
-      <small id="compNote"></small>
-    </section>
+    <!-- Comparison -->
+    <div id="comparisonBox" class="comparison-box">
+        <div class="input-label mb-2">סימולטור השוואת חלופות (צמוד מול פריים)</div>
+        <div class="well p-3 text-base leading-relaxed">
+            הצעה נוכחית: <span class="text-yellow-500 font-bold" id="compInt">4.4</span>% 
+            <span id="compInfLabel">+ מדד <span class="text-yellow-500 font-bold" id="compInf">2.0</span>%</span>
+            <div class="mt-2 pt-2 border-t border-white/10 flex justify-between items-center">
+                <span class="opacity-80">שווה ערך למסלול פריים ב:</span>
+                <span class="text-base font-bold text-white bg-slate-700 px-3 py-1 rounded-full">פריים <span id="primeEquivalent">0.9</span>%</span>
+            </div>
+        </div>
+    </div>
 
-    <section id="chartBox">
-      <h2>יתרת ההלוואה לאורך הזמן</h2>
-      <p class="readout" id="readout" aria-live="polite"></p>
-      <svg id="chart" role="img" aria-label="גרף עמודות של יתרת ההלוואה לפי חודשים. אותם נתונים מופיעים בלוח הסילוקין."></svg>
-      <small class="hint">המספרים מתחת לעמודות הם חודשים. נגיעה בעמודה מציגה את היתרה.</small>
-    </section>
-  </div>
+    <!-- Analysis/Schedule Panel -->
+    <div class="panel bg-white rounded-[28px] p-5 mt-4 text-slate-800">
+        <div class="tabs flex bg-slate-100 rounded-xl p-1 mb-4">
+            <div id="tabData" class="tab-btn tab-active" onclick="switchTab('data')">ניתוח נתונים</div>
+            <div id="tabSchedule" class="tab-btn tab-inactive" onclick="switchTab('schedule')">לוח סילוקין</div>
+        </div>
 
-  <section class="schedule">
-    <h2>לוח סילוקין</h2>
-    <div id="years"></div>
-  </section>
-</main>
+        <div id="analysisContent" class="space-y-4">
+            <div class="grid grid-cols-2 gap-3" id="analysisGrid">
+                <div id="interestDisplayBox" class="tile p-4 rounded-xl border text-center">
+                    <div class="small-label mb-1">סה"כ ריבית</div>
+                    <div class="font-bold text-xl">₪<span id="totalInterest">0</span></div>
+                </div>
+                <div id="linkageDisplayBox" class="tile p-4 rounded-xl border text-center">
+                    <div class="small-label mb-1">סה"כ הצמדה</div>
+                    <div class="font-bold text-xl text-yellow-600">₪<span id="totalLinkage">0</span></div>
+                </div>
+            </div>
 
-<footer>
-  <p>הנתונים הינם הערכה בלבד ואינם מהווים הצעה רשמית ומחייבת.</p>
-  <p>לשימוש פנימי בלבד של קרדיבל פלוס בע״מ.</p>
-  <p>כל הזכויות שמורות לקרדיבל פלוס בע״מ</p>
-</footer>
+            <div class="cost text-white rounded-2xl p-5 text-center">
+                <div id="costDescription" class="small-label mb-1">עלות ההלוואה הכוללת</div>
+                <div class="text-3xl font-bold mb-1">₪<span id="totalLoanCost">0</span></div>
+                <div class="text-yellow-500 text-sm mt-2 font-medium">עלות נוספת מעבר לקרן: <span id="extraCost" class="font-bold">0</span> ₪</div>
+            </div>
+
+            <div id="balanceChart" class="hidden-row pt-2">
+                <div class="font-bold">יתרת ההלוואה לאורך השנים <span class="small-label">(באלפי ₪)</span></div>
+                <div id="chartBars" class="chart"></div>
+                <div id="chartAxis" class="chart-axis"></div>
+            </div>
+        </div>
+
+        <div id="scheduleContent" class="hidden-row schedule-container">
+            <table id="scheduleTable">
+                <thead>
+                    <tr>
+                        <th>חודש</th>
+                        <th>החזר</th>
+                        <th>ריבית</th>
+                        <th>קרן</th>
+                        <th>יתרה</th>
+                    </tr>
+                </thead>
+                <tbody id="scheduleBody" class="text-slate-600"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Legal Footer -->
+    <div class="legal-footer">
+        <div>• הנתונים הינם הערכה בלבד ואינם מהווים הצעה רשמית ומחייבת</div>
+        <div>• לשימוש פנימי בלבד של קרדיבל פלוס בע״מ</div>
+        <div class="mt-2 text-slate-400"><strong>כל הזכויות שמורות לקרדיבל פלוס בע״מ</strong></div>
+    </div>
 </div>
 
 <script>
+    let currentRoute = 'מדד';
+
+    function formatNumberInput(input) {
+        let value = input.value.replace(/\D/g, '');
+        if (value === '') { input.value = ''; return; }
+        input.value = parseInt(value, 10).toLocaleString('en-US');
+    }
+
+    function toggleRoute() {
+        currentRoute = currentRoute === 'מדד' ? 'פריים' : 'מדד';
+        const routeDisplay = document.getElementById('routeName');
+        const inflationSection = document.getElementById('inflationSection');
+        const lastPmtCard = document.getElementById('lastPmtCard');
+        const standardInt = document.getElementById('standardInterestRow');
+        const primeInt = document.getElementById('primeInterestRow');
+        const linkageBox = document.getElementById('linkageDisplayBox');
+        const interestBox = document.getElementById('interestDisplayBox');
+        const costDesc = document.getElementById('costDescription');
+        const comparisonBox = document.getElementById('comparisonBox');
+
+        if (currentRoute === 'פריים') {
+            routeDisplay.innerText = 'פריים (לא צמודה)';
+            inflationSection.classList.add('hidden-row');
+            lastPmtCard.classList.add('hidden-row');
+            standardInt.classList.add('hidden-row');
+            primeInt.classList.remove('hidden-row');
+            linkageBox.classList.add('hidden-row');
+            interestBox.classList.add('col-span-2');
+            comparisonBox.classList.add('hidden-row');
+            costDesc.innerText = 'עלות ההלוואה הכוללת (קרן + ריבית)';
+        } else {
+            routeDisplay.innerText = 'קבועה צמודה';
+            inflationSection.classList.remove('hidden-row');
+            lastPmtCard.classList.remove('hidden-row');
+            standardInt.classList.remove('hidden-row');
+            primeInt.classList.add('hidden-row');
+            linkageBox.classList.remove('hidden-row');
+            interestBox.classList.remove('col-span-2');
+            comparisonBox.classList.remove('hidden-row');
+            costDesc.innerText = 'עלות ההלוואה הכוללת (קרן + ריבית + הצמדה)';
+        }
+        calculate();
+    }
+
+    function switchTab(tab) {
+        const tabData = document.getElementById('tabData');
+        const tabSch = document.getElementById('tabSchedule');
+        const contentData = document.getElementById('analysisContent');
+        const contentSch = document.getElementById('scheduleContent');
+
+        if (tab === 'data') {
+            tabData.className = 'tab-btn tab-active';
+            tabSch.className = 'tab-btn tab-inactive';
+            contentData.classList.remove('hidden-row');
+            contentSch.classList.add('hidden-row');
+        } else {
+            tabSch.className = 'tab-btn tab-active';
+            tabData.className = 'tab-btn tab-inactive';
+            contentSch.classList.remove('hidden-row');
+            contentData.classList.add('hidden-row');
+            generateSchedule();
+        }
+    }
+
     function buildSchedule(p, balloon, n, annualRate, inflationAnnual, applyInflation) {
         const amortP = p - balloon;
         const r = (annualRate / 100) / 12;
@@ -359,164 +571,83 @@ footer p{margin:0 0 4px}
         return (lo + hi) / 2;
     }
 
-{
-    const $ = id => document.getElementById(id);
-    const fmt = v => Math.round(v).toLocaleString('en-US');
-    const num = id => parseFloat($(id).value.replace(/,/g, '')) || 0;
-    const TERMS = [36, 48, 60, 84, 120];
-    let current = null, picked = 0;
+    function calculate() {
+        const p = parseFloat(document.getElementById('loanAmount').value.replace(/,/g, '')) || 0;
+        const balloon = parseFloat(document.getElementById('balloonAmount').value.replace(/,/g, '')) || 0;
+        const n = parseFloat(document.getElementById('period').value) || 0;
+        const inflationRateVal = parseFloat(document.getElementById('inflationRate').value) || 0;
+        const inflationActive = document.getElementById('inflationActive').checked;
+        const primeBaseVal = parseFloat(document.getElementById('primeBase').value) || 0;
 
-    $('chips').innerHTML = TERMS.map(m => `<button type="button" data-term="${m}" aria-label="${m} חודשים">${m}</button>`).join('');
+        if (n <= 0 || p <= 0) return;
 
-    // Keep only characters that belong in the field; amounts get thousands separators.
-    function clean(input) {
-        if (/Amount$/.test(input.id)) {
-            const digits = input.value.replace(/\D/g, '');
-            input.value = digits && parseInt(digits, 10).toLocaleString('en-US');
-        } else if (input.id === 'period') {
-            input.value = input.value.replace(/\D/g, '');
-        } else {
-            input.value = input.value.replace(/,/g, '.').replace(/[^\d.\-]/g, '');
-        }
-    }
+        let annualRate = (currentRoute === 'מדד') 
+            ? parseFloat(document.getElementById('interestRate').value) || 0
+            : primeBaseVal + (parseFloat(document.getElementById('primeMargin').value) || 0);
 
-    function render() {
-        const p = num('loanAmount'), balloon = num('balloonAmount'), n = num('period');
-        const indexed = $('routeIndex').checked;
-        const inflation = num('inflationRate'), base = num('primeBase');
-        const applyInflation = indexed && $('inflationActive').checked;
-        const rate = indexed ? num('interestRate') : base + num('primeMargin');
+        const applyInflation = currentRoute === 'מדד' && inflationActive;
+        const { schedule, totalInterest, totalLinkage } = buildSchedule(p, balloon, n, annualRate, inflationRateVal, applyInflation);
 
-        $('indexFields').hidden = !indexed;
-        $('primeFields').hidden = indexed;
-        $('inflationBox').hidden = !$('inflationActive').checked;
-        document.querySelectorAll('[data-term]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.term === n));
+        document.getElementById('monthlyPayment').innerText = Math.round(schedule[0].payment).toLocaleString();
+        document.getElementById('lastPayment').innerText = Math.round(schedule[n - 1].payment).toLocaleString();
+        document.getElementById('totalInterest').innerText = Math.round(totalInterest).toLocaleString();
+        document.getElementById('totalLinkage').innerText = Math.round(totalLinkage).toLocaleString();
+        document.getElementById('totalLoanCost').innerText = Math.round(p + totalInterest + totalLinkage).toLocaleString();
+        document.getElementById('extraCost').innerText = Math.round(totalInterest + totalLinkage).toLocaleString();
 
-        const badAmount = p > 0 && balloon > p, badPeriod = n < 1 || n > 480;
-        $('amounts').classList.toggle('bad', badAmount);
-        $('amountErr').hidden = !badAmount;
-        $('periodBox').classList.toggle('bad', badPeriod);
-        $('periodErr').hidden = !badPeriod;
-
-        const ok = p > 0 && !badAmount && !badPeriod;
-        current = ok ? buildSchedule(p, balloon, n, rate, inflation, applyInflation) : null;
-        const { schedule = [], totalInterest = 0, totalLinkage = 0 } = current || {};
-        const first = schedule[0], last = schedule[schedule.length - 1];
-        const extra = totalInterest + totalLinkage;
-
-        const blank = badAmount || badPeriod ? '—' : '0';
-        $('monthlyPayment').textContent = ok ? fmt(first.payment) : blank;
-        const changes = ok && Math.round(first.payment) !== Math.round(last.payment);
-        $('firstLabel').textContent = changes ? 'החזר חודשי ראשוני' : 'החזר חודשי';
-        $('lastBox').hidden = !changes;
-        if (changes) {
-            $('lastPayment').textContent = fmt(last.payment);
-            $('lastLabel').textContent = applyInflation ? 'תשלום אחרון משוער' : 'תשלום אחרון';
-            $('lastNote').textContent = last.isBalloonMonth ? `כולל בלון ${fmt(last.balloonPaid)} ₪` : '';
+        if (currentRoute === 'מדד') {
+            document.getElementById('compInt').innerText = annualRate.toFixed(1);
+            document.getElementById('compInfLabel').style.display = inflationActive ? 'inline' : 'none';
+            if (inflationActive) document.getElementById('compInf').innerText = inflationRateVal.toFixed(1);
+            const beMargin = findBreakEvenMargin(p, balloon, n, annualRate, inflationRateVal, applyInflation, primeBaseVal);
+            document.getElementById('primeEquivalent').innerText = `${beMargin >= 0 ? "+" : ""}${beMargin.toFixed(2)}`;
         }
 
-        $('principal').textContent = ok ? fmt(p) : blank;
-        $('totalInterest').textContent = ok ? fmt(totalInterest) : blank;
-        $('totalLinkage').textContent = ok ? fmt(totalLinkage) : blank;
-        $('linkageRow').hidden = !applyInflation;
-        $('totalLoanCost').textContent = ok ? fmt(p + extra) : blank;
-        $('extraCost').textContent = ok ? fmt(extra) : blank;
-        $('bar').hidden = !ok;
-        $('bar').innerHTML = '<div>' + [[p, '#8494ab'], [totalInterest, '#c48c3d'], [totalLinkage, '#F6D19C']]
-            .filter(([v]) => v > 0).map(([v, c]) => `<i style="flex:${v / p} 1 0;--c:${c}"></i>`).join('') + '</div>';
+        const balloonPaid = schedule[n - 1].balloonPaid;
+        const note = document.getElementById('balloonNote');
+        note.classList.toggle('hidden-row', !balloonPaid);
+        note.innerText = `מתוכו תשלום הבלון: ${Math.round(balloonPaid).toLocaleString()} ₪`;
 
-        $('comparisonBox').hidden = !indexed || !ok;
-        if (indexed && ok) {
-            const m = findBreakEvenMargin(p, balloon, n, rate, inflation, applyInflation, base);
-            $('primeEquivalent').textContent = `${m >= 0 ? '+' : '−'}${Math.abs(m).toFixed(2)}%`;
-            $('compNote').textContent = `ריבית ${rate}%${applyInflation ? ` ומדד ${inflation}%` : ', ללא מדד'}, מול בסיס פריים ${base}%`;
-        }
-
-        $('chartBox').hidden = !ok;
-        drawChart();
-        drawYears();
+        window.currentSchedule = schedule;
+        drawBalanceChart(p, schedule);
+        if (!document.getElementById('scheduleContent').classList.contains('hidden-row')) generateSchedule();
     }
 
-    // Extruded columns: the front face carries the value, the top and side only add depth.
-    function drawChart() {
-        if (!current) return;
-        const svg = $('chart'), W = svg.clientWidth, H = svg.clientHeight;
-        if (!W) return;
-        const s = current.schedule, n = s.length;
-        const step = [1, 3, 6, 12, 24, 36, 60].find(k => n / k <= 10);
-        const cols = [{ m: 0, v: num('loanAmount') }];
-        for (let m = step; m < n; m += step) cols.push({ m, v: s[m - 1].balance });
-        const balloon = s[n - 1].balloonPaid;
-        if (balloon) cols.push({ m: n, v: balloon, balloon: true });
-        if (picked >= cols.length) picked = 0;
-
-        const top = 18, bottom = H - 30, max = Math.max(...cols.map(c => c.v));
-        const slot = (W - 12) / cols.length, w = Math.min(44, slot * .62), d = Math.min(12, slot * .24);
-        const every = Math.ceil(30 / slot);
-        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-        svg.innerHTML = `<defs>
-            <linearGradient id="gFront" x2="0" y2="1"><stop stop-color="#e3b670"/><stop offset=".5" stop-color="#c48c3d"/><stop offset="1" stop-color="#8a5d22"/></linearGradient>
-            <linearGradient id="gSilver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#8494ab"/></linearGradient></defs>
-            <path d="M0 ${bottom + 6}L10 ${bottom - 8}H${W}L${W - 10} ${bottom + 6}Z" fill="#0f172a" opacity=".75"/>` +
-            cols.map((c, i) => {
-                // Time runs right to left, matching the reading direction.
-                const x = W - 6 - slot * (i + .5) - (w + d) / 2, h = Math.max(2, (bottom - top) * c.v / max), y = bottom - h;
-                const [front, lid, side] = c.balloon ? ['url(#gSilver)', '#fff', '#5d6c83'] : ['url(#gFront)', '#f6d19c', '#74491a'];
-                return `<g data-i="${i}"><rect x="${x - (slot - w - d) / 2}" y="0" width="${slot}" height="${H}" fill="transparent"/>
-                    <path d="M${x + w} ${bottom}l${d * 2.2} ${-d * .7}h${-w * .5}L${x} ${bottom}Z" fill="#000" opacity=".45"/>
-                    <path d="M${x + w} ${y}l${d} ${-d * .7}v${h}L${x + w} ${bottom}Z" fill="${side}"/>
-                    <path d="M${x} ${y}l${d} ${-d * .7}h${w}l${-d} ${d * .7}Z" fill="${lid}"/>
-                    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${front}"${i === picked ? ' stroke="#fff" stroke-width="2"' : ''}/>
-                    ${i % every ? '' : `<text x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${c.m}</text>`}</g>`;
-            }).join('');
-        const c = cols[picked];
-        $('readout').textContent = c.balloon ? `חודש ${c.m}, תשלום הבלון: ${fmt(c.v)} ₪` : c.m ? `אחרי ${c.m} חודשים: ${fmt(c.v)} ₪` : `בתחילת ההלוואה: ${fmt(c.v)} ₪`;
+    // One column per year (every few years on long loans), then the balloon if there is one.
+    function drawBalanceChart(p, schedule) {
+        const n = schedule.length, years = n / 12;
+        document.getElementById('balanceChart').classList.toggle('hidden-row', years < 2);
+        const step = Math.ceil(years / 7);
+        const cols = [{ label: 'היום', value: p }];
+        for (let y = step; y < years; y += step) cols.push({ label: y, value: schedule[y * 12 - 1].balance });
+        const balloon = schedule[n - 1].balloonPaid;
+        cols.push({ label: balloon ? 'בלון' : 'סיום', value: balloon, balloon: balloon > 0 });
+        const max = Math.max(...cols.map(c => c.value));
+        document.getElementById('chartBars').innerHTML = cols.map(c =>
+            `<div class="${c.balloon ? 'is-balloon' : ''}">${Math.round(c.value / 1000).toLocaleString()}<i style="height:${c.value / max * 82}%"></i></div>`).join('');
+        document.getElementById('chartAxis').innerHTML = cols.map(c => `<span>${typeof c.label === 'number' ? 'שנה ' + c.label : c.label}</span>`).join('');
     }
 
-    function drawYears() {
-        const box = $('years');
-        if (!current) { box.innerHTML = '<p class="empty">הלוח יופיע אחרי הזנת סכום מימון ותקופה.</p>'; return; }
-        const open = new Set([...box.querySelectorAll('details[open]')].map(d => d.dataset.y));
-        const s = current.schedule;
-        let html = '';
-        for (let i = 0; i < s.length; i += 12) {
-            const rows = s.slice(i, i + 12), y = i / 12 + 1;
-            html += `<details data-y="${y}"${open.has(String(y)) ? ' open' : ''}><summary>
-                <span>שנה ${y}</span>
-                <span><small>שולם בשנה</small>${fmt(rows.reduce((t, r) => t + r.payment, 0))} ₪</span>
-                <span><small>יתרה בסוף</small>${fmt(rows[rows.length - 1].balance)} ₪</span></summary>
-                <div><table><thead><tr><th>חודש</th><th>החזר</th><th>ריבית</th><th>קרן</th><th>יתרה</th></tr></thead><tbody>${rows.map(r =>
-                `<tr${r.isBalloonMonth ? ' class="balloon"' : ''}><td>${r.month}${r.isBalloonMonth ? ' בלון' : ''}</td><td>${fmt(r.payment)}</td><td>${fmt(r.interest)}</td><td>${fmt(r.principal)}</td><td>${fmt(r.balance)}</td></tr>`).join('')}</tbody></table></div></details>`;
-        }
-        box.innerHTML = html;
+    function generateSchedule() {
+        const body = document.getElementById('scheduleBody');
+        body.innerHTML = '';
+        if (!window.currentSchedule) return;
+        window.currentSchedule.forEach(row => {
+            const tr = document.createElement('tr');
+            if (row.isBalloonMonth) tr.className = 'balloon-row';
+            tr.innerHTML = `
+                <td>${row.month}${row.isBalloonMonth ? ' 🎈' : ''}</td>
+                <td class="font-bold">₪${Math.round(row.payment).toLocaleString()}</td>
+                <td>₪${Math.round(row.interest).toLocaleString()}</td>
+                <td>₪${Math.round(row.principal).toLocaleString()}</td>
+                <td>₪${Math.round(row.balance).toLocaleString()}</td>
+            `;
+            body.appendChild(tr);
+        });
     }
 
-    function set(id, value) {
-        $(id).value = value;
-        $(id).dispatchEvent(new Event('input', { bubbles: true }));
-    }
-
-    document.addEventListener('input', e => { if (e.target.type === 'text') clean(e.target); render(); });
-    document.addEventListener('focusin', e => { if (e.target.type === 'text') setTimeout(() => e.target.select(), 0); });
-    document.addEventListener('click', e => {
-        const b = e.target.closest('button');
-        if (!b) return;
-        if (b.dataset.term) return set('period', b.dataset.term);
-        const id = b.dataset.for, step = +b.dataset.step;
-        const next = num(id) + step;
-        if (id === 'period') return set(id, Math.min(480, Math.max(1, next)));
-        const decimals = Math.max(1, ($(id).value.split('.')[1] || '').length, String(Math.abs(step)).split('.')[1].length);
-        // Only the margin over prime may be negative.
-        set(id, (id === 'primeMargin' ? next : Math.max(0, next)).toFixed(decimals));
-    });
-    $('chart').addEventListener('click', e => {
-        const g = e.target.closest('[data-i]');
-        if (g) { picked = +g.dataset.i; drawChart(); }
-    });
-    const chartSize = new ResizeObserver(() => drawChart());
-    chartSize.observe($('chart'));
-    render();
-}
+    window.onload = calculate;
 </script>
+
 </body>
 </html>
